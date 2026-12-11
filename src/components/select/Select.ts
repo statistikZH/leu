@@ -423,12 +423,10 @@ export class LeuSelect extends FormAssociatedMixin(LeuElement) {
   }
 
   _handleMenuItemClick(event: MouseEvent) {
-    console.log("click")
     if (!isLeuMenuItem(event.target) || event.target.disabled) {
       return
     }
 
-    console.log("Handle click on menu item", event.target)
     const menuItem = event.target
 
     const value = menuItem.getValue()
