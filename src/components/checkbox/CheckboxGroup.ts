@@ -5,7 +5,7 @@ import { property } from "lit/decorators.js"
 import { LeuElement } from "../../lib/LeuElement.js"
 
 import styles from "./checkbox-group.css?inline"
-import { LeuCheckbox } from "./Checkbox.js"
+import type { LeuCheckbox } from "./Checkbox.js"
 
 /**
  *
@@ -36,7 +36,9 @@ export class LeuCheckboxGroup extends LeuElement {
   private handleSlotChange() {
     this.items = Array.from(
       this.querySelectorAll(":scope > *:not([slot])"),
-    ).filter((el) => el instanceof LeuCheckbox)
+    ).filter(
+      (el) => el.tagName.toLowerCase() === "leu-checkbox",
+    ) as LeuCheckbox[]
   }
 
   render() {

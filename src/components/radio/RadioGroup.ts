@@ -5,7 +5,7 @@ import { property } from "lit/decorators.js"
 import { LeuElement } from "../../lib/LeuElement.js"
 
 import styles from "./radio-group.css?inline"
-import { LeuRadio } from "./Radio.js"
+import type { LeuRadio } from "./Radio.js"
 
 /**
  * @summary Handles a group of radio buttons, allowing only one to be selected at a time. It provides keyboard navigation and manages focus within the group.
@@ -148,7 +148,7 @@ export class LeuRadioGroup extends LeuElement {
   private handleItems() {
     this.items = Array.from(
       this.querySelectorAll(":scope > *:not([slot])"),
-    ).filter((el) => el instanceof LeuRadio)
+    ).filter((el) => el.localName === "leu-radio") as LeuRadio[]
 
     this.initializeIndex()
     this.setTabIndex()

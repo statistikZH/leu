@@ -4,7 +4,7 @@ import { property } from "lit/decorators.js"
 import { LeuElement } from "../../lib/LeuElement.js"
 
 import styles from "./chip-group.css?inline"
-import { LeuChipSelectable } from "./ChipSelectable.js"
+import type { LeuChipSelectable } from "./ChipSelectable.js"
 
 /**
  * @slot - Place leu-chip-* elements inside this slot
@@ -96,7 +96,9 @@ export class LeuChipGroup extends LeuElement {
     const slot = e.target
     const items = slot
       .assignedElements({ flatten: true })
-      .filter((el) => el instanceof LeuChipSelectable)
+      .filter(
+        (el) => el.localName === "leu-chip-selectable",
+      ) as LeuChipSelectable[]
 
     this.selectableItems = items
   }

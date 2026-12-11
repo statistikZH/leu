@@ -17,6 +17,11 @@ import { LeuPopup } from "../popup/Popup.js"
 
 import styles from "./select.css?inline"
 
+function isLeuMenuItem(target: EventTarget | null): target is LeuMenuItem {
+  if (target === null) return false
+  return "localName" in target && target.localName === "leu-menu-item"
+}
+
 /**
  * @tagname leu-select
  * @slot before - Optional content the appears before the option list
@@ -418,7 +423,7 @@ export class LeuSelect extends FormAssociatedMixin(LeuElement) {
   }
 
   _handleMenuItemClick(event: MouseEvent) {
-    if (!(event.target instanceof LeuMenuItem) || event.target.disabled) {
+    if (!isLeuMenuItem(event.target) || event.target.disabled) {
       return
     }
 

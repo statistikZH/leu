@@ -1,7 +1,7 @@
 import { html } from "lit"
 
 import { LeuElement } from "../../lib/LeuElement.js"
-import { LeuButton } from "../button/Button.js"
+import type { LeuButton } from "../button/Button.js"
 
 import styles from "./button-group.css?inline"
 
@@ -48,10 +48,10 @@ export class LeuButtonGroup extends LeuElement {
       item.removeEventListener("click", this._handleButtonClick)
     })
 
-    const slot = this.shadowRoot.querySelector("slot")
+    const slot = this.shadowRoot!.querySelector("slot")!
     this._items = slot
       .assignedElements({ flatten: true })
-      .filter((el) => el instanceof LeuButton)
+      .filter((el) => el.localName === "leu-button") as LeuButton[]
 
     let foundActiveButtonBefore = false
 
