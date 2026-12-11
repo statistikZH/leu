@@ -4,8 +4,8 @@ import { classMap } from "lit/directives/class-map.js"
 import { createRef, ref } from "lit/directives/ref.js"
 
 import { LeuElement } from "../../lib/LeuElement.js"
-import { LeuTab } from "./Tab.js"
-import { LeuTabPanel } from "./TabPanel.js"
+import type { LeuTab } from "./Tab.js"
+import type { LeuTabPanel } from "./TabPanel.js"
 
 import styles from "./tab-group.css?inline"
 
@@ -115,9 +115,9 @@ export class LeuTabGroup extends LeuElement {
       this.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="tabs"]')
 
     this.tabs =
-      slot
+      (slot
         ?.assignedElements({ flatten: true })
-        .filter((el) => el instanceof LeuTab) ?? []
+        .filter((el) => el.localName === "leu-tab") as LeuTab[]) ?? []
 
     // if the active tab is not in the new set of tabs, activate the first tab
     if (
@@ -138,9 +138,10 @@ export class LeuTabGroup extends LeuElement {
     )
 
     this.panels =
-      slot
+      (slot
         ?.assignedElements({ flatten: true })
-        .filter((el) => el instanceof LeuTabPanel) ?? []
+        .filter((el) => el.localName === "leu-tab-panel") as LeuTabPanel[]) ??
+      []
 
     this.linkTabsAndPanels()
   }
