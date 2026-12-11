@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.30.1](https://github.com/statistikZH/leu/compare/leu-v0.30.0...leu-v0.30.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **button-group:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+* **checkbox-group:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+* **chip-group:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+* **menu:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+* **radio-group:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+* **select:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+* **tab-group:** filter slot children by localName instead of instance ([ef3c5cc](https://github.com/statistikZH/leu/commit/ef3c5ccf12e5c6da019e6ae5637c143ec270372e))
+
 ## [0.30.0](https://github.com/statistikZH/leu/compare/leu-v0.29.1...leu-v0.30.0) (2026-10-26)
 
 
