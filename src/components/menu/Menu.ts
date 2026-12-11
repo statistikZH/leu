@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js"
 
 import { LeuElement } from "../../lib/LeuElement.js"
 
-import { LeuMenuItem } from "./MenuItem.js"
+import type { LeuMenuItem } from "./MenuItem.js"
 
 import styles from "./menu.css?inline"
 
@@ -74,10 +74,10 @@ export class LeuMenu extends LeuElement {
    * @returns {import("./MenuItem").LeuMenuItem[]}
    */
   getMenuItems() {
-    const slot = this.shadowRoot.querySelector("slot")
+    const slot = this.shadowRoot!.querySelector("slot")!
     return slot
       .assignedElements({ flatten: true })
-      .filter((el) => el instanceof LeuMenuItem)
+      .filter((el) => el.localName === "leu-menu-item") as LeuMenuItem[]
   }
 
   getVisibleMenuItems() {
